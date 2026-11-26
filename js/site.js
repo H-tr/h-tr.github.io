@@ -3,31 +3,61 @@
  * lazy videos, and on the blog list the post-opening title morph and the
  * Post and Survey tabs.
  *
- * Loaded in <head> without `defer`, so the fallback classes and the
- * pagereveal and pageswap listeners are in place before the first paint.
- * Browsers with cross-document View Transitions are animated entirely by
- * css/site.css (and css/blog.css for opening a post); everything else gets
- * a short fade. Features that touch the page wait for DOMContentLoaded and
- * run only when their elements exist.
+ * Loaded in <head> with `async blocking="render"`, so HTML parsing is not
+ * blocked while the fallback classes and the pagereveal and pageswap listeners
+ * stay in place before the first paint. Browsers with cross-document View
+ * Transitions are animated entirely by css/site.css (and css/blog.css for
+ * opening a post); everything else gets a short fade. Features that touch the
+ * page wait for DOM readiness and run only when their elements exist.
  */
 (() => {
     const root = document.documentElement;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const useFallback = !('PageRevealEvent' in window) && !reduceMotion;
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const supportsCrossDocVT = 'onpagereveal' in window;
+    const useFallback = !supportsCrossDocVT && !reducedMotionQuery.matches;
     const FADE_FLAG = 'pt-nav';
     const FADE_EXIT_MS = 180;
 
     // Before the first paint
     if (useFallback) startFallbackFade();
-    if ('PageRevealEvent' in window) initPostOpening();
+    if (supportsCrossDocVT) initPostOpening();
 
-    document.addEventListener('DOMContentLoaded', () => {
+    const init = () => {
+        initSpeculationRules();
         initNavUnderline();
         if (useFallback) initFallbackFade();
         initVisitCount();
         initLazyVideos();
         initBlogTabs();
-    });
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+
+    /* ---------- Speculative prefetch ---------- */
+
+    function initSpeculationRules() {
+        if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('speculationrules')) return;
+        if (document.querySelector('script[type="speculationrules"]')) return;
+        const script = document.createElement('script');
+        script.type = 'speculationrules';
+        script.textContent = JSON.stringify({
+            prefetch: [{
+                where: {
+                    and: [
+                        { href_matches: '/*' },
+                        { not: { href_matches: '/media/*' } },
+                        { not: { selector_matches: '[download], [data-clip], [target="_blank"]' } }
+                    ]
+                },
+                eagerness: 'moderate'
+            }]
+        });
+        document.head.appendChild(script);
+    }
 
     /* ---------- Fallback fade ---------- */
 
@@ -37,7 +67,7 @@
         try {
             if (sessionStorage.getItem(FADE_FLAG) === '1') {
                 sessionStorage.removeItem(FADE_FLAG);
-                root.classList.add('pt-enter');
+                if (document.readyState === 'loading') root.classList.add('pt-enter');
             }
         } catch (e) {
             // Storage can be unavailable (private mode); skip the entry fade.
@@ -125,7 +155,7 @@
         const target = document.querySelector('[data-visit-count]');
         if (!target) return;
 
-        fetch('https://h-tr.goatcounter.com/counter/TOTAL.json')
+        fetch('https://h-tr.goatcounter.com/counter/TOTAL.json', { priority: 'low' })
             .then(response => (response.ok ? response.json() : Promise.reject(response.status)))
             .then(data => {
                 const count = typeof data.count === 'number'
@@ -144,10 +174,28 @@
 
     // Play videos marked data-lazy only while they are on screen, so
     // below-the-fold clips don't compete with the first one for bandwidth.
+    // Respect prefers-reduced-motion for all autoplaying clips.
     function initLazyVideos() {
+        const autoVideos = document.querySelectorAll('video[autoplay]');
         const videos = document.querySelectorAll('video[data-lazy]');
+        const syncReducedMotion = reduced => {
+            if (!reduced) return;
+            autoVideos.forEach(video => {
+                video.removeAttribute('autoplay');
+                if (!video.paused) video.pause();
+            });
+            videos.forEach(video => {
+                if (!video.paused) video.pause();
+            });
+        };
+
+        syncReducedMotion(reducedMotionQuery.matches);
+        reducedMotionQuery.addEventListener('change', event => syncReducedMotion(event.matches));
+
         if (!videos.length) return;
-        const play = video => video.play().catch(() => {});
+        const play = video => {
+            if (!reducedMotionQuery.matches) video.play().catch(() => {});
+        };
 
         if (!('IntersectionObserver' in window)) {
             videos.forEach(play);
@@ -199,7 +247,10 @@
         window.addEventListener('pageswap', event => {
             if (!event.viewTransition || !event.activation) return;
             const entry = entryFor(event.activation.entry.url);
-            if (entry) name(entry, true);
+            if (!entry) return;
+            name(entry, true);
+            // Clear temporary names once finished so the page stays bfcache-eligible.
+            event.viewTransition.finished.finally(() => name(entry, false));
         });
 
         // Arriving back from a post (or restored from the back-forward cache)
@@ -238,8 +289,11 @@
 
         const switchTo = index => {
             if (index === current) return;
-            tabs.forEach(tab => tab.classList.remove('active'));
-            tabs[index].classList.add('active');
+            tabs.forEach((tab, idx) => {
+                const active = idx === index;
+                tab.classList.toggle('active', active);
+                tab.setAttribute('aria-selected', String(active));
+            });
             track.style.transform = `translateX(-${index * 50}%)`;
             current = index;
             syncHeight();
@@ -262,7 +316,12 @@
         tabs.forEach(tab => {
             tab.addEventListener('click', () => switchTo(parseInt(tab.dataset.tabIndex, 10)));
         });
-        window.addEventListener('load', syncHeight);
-        window.addEventListener('resize', syncHeight);
+        if ('ResizeObserver' in window) {
+            const ro = new ResizeObserver(syncHeight);
+            panels.forEach(panel => ro.observe(panel));
+        } else {
+            window.addEventListener('load', syncHeight);
+            window.addEventListener('resize', syncHeight);
+        }
     }
 })();

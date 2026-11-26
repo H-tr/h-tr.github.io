@@ -171,7 +171,7 @@ div.code-toolbar > .toolbar button {
   border-radius: 4px;
   cursor: pointer;
   font-family: "JetBrains Mono", ui-monospace, monospace;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   box-shadow: none;
 }
 
@@ -193,20 +193,33 @@ div.code-toolbar > .toolbar button.copy-success {
   color: var(--code-string);
 }
 
-/* Scrollbar — thin, muted */
-pre[class*="language-"]::-webkit-scrollbar {
-  height: 6px;
+/* Scrollbar — thin, muted, standard properties with legacy WebKit fallback */
+pre[class*="language-"] {
+  --scrollbar-thumb: var(--faint);
+  --scrollbar-track: transparent;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
-pre[class*="language-"]::-webkit-scrollbar-track {
-  background: transparent;
-}
+@supports not (scrollbar-color: auto) {
+  pre[class*="language-"] {
+    scrollbar-width: auto;
+  }
 
-pre[class*="language-"]::-webkit-scrollbar-thumb {
-  background: rgba(44, 62, 80, 0.15);
-  border-radius: 3px;
-}
+  pre[class*="language-"]::-webkit-scrollbar {
+    height: 6px;
+  }
 
-pre[class*="language-"]::-webkit-scrollbar-thumb:hover {
-  background: rgba(44, 62, 80, 0.3);
+  pre[class*="language-"]::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  pre[class*="language-"]::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 3px;
+  }
+
+  pre[class*="language-"]::-webkit-scrollbar-thumb:hover {
+    background: var(--muted);
+  }
 }

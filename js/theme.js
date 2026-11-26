@@ -12,18 +12,40 @@
     const root = document.documentElement;
     const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
 
-    try {
-        const saved = localStorage.getItem(KEY);
-        if (saved === 'dark' || saved === 'light') root.dataset.theme = saved;
-    } catch (e) {
-        // Storage unavailable: follow the system setting.
-    }
+    const syncMeta = saved => {
+        const meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.content = saved || 'light dark';
+    };
 
-    const current = () => root.dataset.theme || (systemDark.matches ? 'dark' : 'light');
+    const readSaved = () => {
+        try {
+            const saved = localStorage.getItem(KEY);
+            return saved === 'dark' || saved === 'light' ? saved : null;
+        } catch (e) {
+            // Storage unavailable: follow the system setting.
+            return null;
+        }
+    };
 
-    document.addEventListener('DOMContentLoaded', () => {
+    const applyState = saved => {
+        if (saved) root.dataset.theme = saved;
+        else delete root.dataset.theme;
+        syncMeta(saved);
+    };
+
+    applyState(readSaved());
+
+    const systemTheme = () => (systemDark.matches ? 'dark' : 'light');
+    const current = () => root.dataset.theme || systemTheme();
+
+    const init = () => {
         const toggle = document.querySelector('.theme-toggle');
-        if (!toggle) return;
+        if (!toggle) {
+            window.addEventListener('storage', event => {
+                if (event.key === KEY || event.key === null) applyState(readSaved());
+            });
+            return;
+        }
 
         const sync = () => {
             const dark = current() === 'dark';
@@ -33,10 +55,14 @@
             toggle.title = label;
         };
 
-        const apply = theme => {
-            root.dataset.theme = theme;
+        const apply = next => {
+            // If toggling back to match the current system preference, clear the
+            // override so the site follows future OS changes again.
+            const override = next === systemTheme() ? null : next;
+            applyState(override);
             try {
-                localStorage.setItem(KEY, theme);
+                if (override) localStorage.setItem(KEY, override);
+                else localStorage.removeItem(KEY);
             } catch (e) {
                 // The choice still applies to this page.
             }
@@ -68,7 +94,19 @@
         });
 
         systemDark.addEventListener('change', sync);
+        window.addEventListener('storage', event => {
+            if (event.key === KEY || event.key === null) {
+                applyState(readSaved());
+                sync();
+            }
+        });
         sync();
         toggle.hidden = false;
-    });
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
 })();

@@ -4,15 +4,17 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>When You're Too Lazy to Beat Level 2: Teaching AI to Play Water Sort</title>
     <meta name="description" content="Solving the Mindful Pouring water sort puzzle as a PDDL problem with the Fast Downward planner, and what such puzzles might teach vision-language models." />
     <link rel="canonical" href="https://h-tr.github.io/blog/posts/mindful-pouring-planning.html" />
 
-    <!-- Fonts (JetBrains Mono for code and labels, Fira Code for citation blocks) -->
+    <!-- Fonts (JetBrains Mono for code and labels) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fira+Code&family=JetBrains+Mono:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
       rel="stylesheet"
     />
 
@@ -22,6 +24,7 @@
     <link href="/css/blog.css" rel="stylesheet" />
 
     <!-- Applies the saved light or dark theme before the first paint -->
+    <link rel=\"expect\" href=\"#post-header\" blocking=\"render\" />
     <script src="/js/theme.js"></script>
 </head>
 
@@ -31,17 +34,27 @@
             <svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="/media/icons.svg#arrow-left"></use></svg>Back to Blog
         </a>
 
-        <header class="blog-post-header">
+        <header class="blog-post-header" id="post-header">
             <h1 class="blog-post-title">When You're Too Lazy to Beat Level 2: Teaching AI to Play Water Sort</h1>
             <div class="blog-post-date">2025-12-24</div>
         </header>
 
         <article class="blog-post-content">
             <div style="display: flex; gap: 15px; margin: 20px 0; justify-content: center; flex-wrap: wrap;">
-                <img src="/media/images/blog/mindful-pouring/cover.jpg" alt="Mindful Pouring Game Level"
-                    style="max-width: 30%; height: auto; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-                <img src="/media/images/blog/mindful-pouring/cover_2.jpg" alt="Mindful Pouring Game Screenshot"
-                    style="max-width: 30%; height: auto; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                <picture style="max-width: 30%;">
+                    <source srcset="/media/images/blog/mindful-pouring/cover.avif" type="image/avif" />
+                    <source srcset="/media/images/blog/mindful-pouring/cover.webp" type="image/webp" />
+                    <img src="/media/images/blog/mindful-pouring/cover.jpg" alt="Mindful Pouring Game Level"
+                        width="589" height="1280" fetchpriority="high"
+                        style="display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                </picture>
+                <picture style="max-width: 30%;">
+                    <source srcset="/media/images/blog/mindful-pouring/cover_2.avif" type="image/avif" />
+                    <source srcset="/media/images/blog/mindful-pouring/cover_2.webp" type="image/webp" />
+                    <img src="/media/images/blog/mindful-pouring/cover_2.jpg" alt="Mindful Pouring Game Screenshot"
+                        width="589" height="1280" decoding="async"
+                        style="display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                </picture>
             </div>
 
             <p>
@@ -88,8 +101,8 @@
 
             <p>
                 To solve this with AI planning, I used <a href="https://planning.wiki/guide/whatis/pddl"
-                    target="_blank">PDDL</a> (Planning Domain Definition Language) and the
-                <a href="https://www.fast-downward.org/" target="_blank">Fast Downward</a> planner.
+                    target="_blank" rel="noopener noreferrer">PDDL</a> (Planning Domain Definition Language) and the
+                <a href="https://www.fast-downward.org/" target="_blank" rel="noopener noreferrer">Fast Downward</a> planner.
                 Let me first introduce the formal framework, then walk through a concrete example.
             </p>
 
@@ -264,8 +277,8 @@
 
             <div style="text-align: center; margin: 30px 0;">
                 <video src="/media/videos/blog/mindful-pouring/solution_demo.mp4"
-                    poster="/media/images/blog/mindful-pouring/solution_demo_poster.jpg"
-                    width="1268" height="850" loop muted playsinline preload="none" data-lazy
+                    poster="/media/images/blog/mindful-pouring/solution_demo_poster.webp"
+                    width="1268" height="850" loop muted playsinline preload="none" loading="lazy" data-lazy
                     aria-label="Water Sort Solver Demo - Animated Solution"
                     style="max-width: 80%; height: auto; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);"></video>
                 <p style="font-style: italic; color: var(--muted); margin-top: 10px; font-size: 0.9em;">
@@ -282,7 +295,7 @@
             <p>
                 The beauty of this approach is its generality. Once you've defined the domain, you can throw any
                 puzzle configuration at it and the planner figures it out. Check out the
-                <a href="/playground/water-sort/" target="_blank">interactive demo</a> if you want to try it yourself!
+                <a href="/playground/water-sort/" target="_blank" rel="noopener noreferrer">interactive demo</a> if you want to try it yourself!
             </p>
 
             <p>

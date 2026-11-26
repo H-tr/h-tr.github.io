@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Understanding the Dynamic Balance in Variational Autoencoders</title>
     <meta name="description" content="How encoder variance and decoder quality pull against each other while a VAE trains, forming an automatic curriculum, with derivations and visualizations." />
     <link rel="canonical" href="https://h-tr.github.io/blog/posts/vae-dynamics.html" />
@@ -21,6 +23,7 @@
     <link href="/css/blog.css" rel="stylesheet" />
 
     <!-- Applies the saved light or dark theme before the first paint -->
+    <link rel=\"expect\" href=\"#post-header\" blocking=\"render\" />
     <script src="/js/theme.js"></script>
   </head>
   <body>
@@ -29,7 +32,7 @@
         <svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="/media/icons.svg#arrow-left"></use></svg>Back to Blog
       </a>
 
-      <header class="blog-post-header">
+      <header class="blog-post-header" id="post-header">
         <h1 class="blog-post-title">
           Understanding the Dynamic Balance in Variational Autoencoders
         </h1>
@@ -237,7 +240,7 @@
               </button>
               <a
                 href="https://gist.github.com/H-tr/ccd920b8e8c853cd605712dd75326a9b"
-                target="_blank"
+                target="_blank" rel="noopener noreferrer"
                 class="github-link"
               >
                 <svg class="icon" viewBox="0 0 496 512" aria-hidden="true"><use href="/media/icons.svg#github"></use></svg> View on GitHub
@@ -361,28 +364,34 @@
         <div class="result-figure">
           <div class="side-by-side">
             <div class="figure-half">
-              <img
-                src="/media/images/blog/vae-dynamics/gen_beta_0.0.png"
-                width="1569"
-                height="182"
-                loading="lazy"
-                decoding="async"
-                alt="Generated samples with beta=0"
-              />
+              <picture>
+                <source srcset="/media/images/blog/vae-dynamics/gen_beta_0.0.webp" type="image/webp" />
+                <img
+                  src="/media/images/blog/vae-dynamics/gen_beta_0.0.png"
+                  width="1569"
+                  height="182"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Generated samples with beta=0"
+                />
+              </picture>
               <p class="caption">
                 Figure 2a: Generated samples with β = 0. Note the blurrier, less
                 defined digit structures.
               </p>
             </div>
             <div class="figure-half">
-              <img
-                src="/media/images/blog/vae-dynamics/gen_beta_1.0.png"
-                width="1569"
-                height="182"
-                loading="lazy"
-                decoding="async"
-                alt="Generated samples with beta=1"
-              />
+              <picture>
+                <source srcset="/media/images/blog/vae-dynamics/gen_beta_1.0.webp" type="image/webp" />
+                <img
+                  src="/media/images/blog/vae-dynamics/gen_beta_1.0.png"
+                  width="1569"
+                  height="182"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Generated samples with beta=1"
+                />
+              </picture>
               <p class="caption">
                 Figure 2b: Generated samples with β = 1. Observe the sharper,
                 more well-defined digits.

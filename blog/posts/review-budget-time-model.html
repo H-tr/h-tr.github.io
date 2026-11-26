@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>How Much of Today Did You Spend Replaying Yesterday?</title>
     <meta name="description" content="Why does time seem to speed up with age? A thought experiment linking logarithmic time perception and memory replay, with a POMDP sketch of what to review." />
     <link rel="canonical" href="https://h-tr.github.io/blog/posts/review-budget-time-model.html" />
@@ -21,6 +23,7 @@
     <link href="/css/blog.css" rel="stylesheet" />
 
     <!-- Applies the saved light or dark theme before the first paint -->
+    <link rel=\"expect\" href=\"#post-header\" blocking=\"render\" />
     <script src="/js/theme.js"></script>
   </head>
   <body>
@@ -29,7 +32,7 @@
         <svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="/media/icons.svg#arrow-left"></use></svg>Back to Blog
       </a>
 
-      <header class="blog-post-header">
+      <header class="blog-post-header" id="post-header">
         <h1 class="blog-post-title">
           How Much of Today Did You Spend Replaying Yesterday?
         </h1>
@@ -38,7 +41,7 @@
 
       <article class="blog-post-content">
         <figure class="hero-figure">
-          <img src="/media/images/blog/review-budget/life-midpoint.svg" alt="A timeline showing that subjectively, age 18 is the midpoint of life between 4 and 80" class="hero-svg" />
+          <img src="/media/images/blog/review-budget/life-midpoint.svg" width="600" height="100" fetchpriority="high" alt="A timeline showing that subjectively, age 18 is the midpoint of life between 4 and 80" class="hero-svg" />
           <figcaption>Subjectively, half your life is over by 18.</figcaption>
         </figure>
         <h2>Your Life's midpoint is 18</h2>
@@ -56,7 +59,9 @@
               <div>
                 <div class="video-embed">
                   <iframe 
-                    src="//player.bilibili.com/player.html?bvid=BV1VrVSz1Eme&page=1&autoplay=0"
+                    src="https://player.bilibili.com/player.html?bvid=BV1VrVSz1Eme&page=1&autoplay=0"
+                    title="人生进度条 — why time feels faster as we age"
+                    loading="lazy"
                     scrolling="no"
                     allowfullscreen="true">
                   </iframe>
@@ -68,7 +73,9 @@
               <div>
                 <div class="video-embed">
                   <iframe 
-                    src="//player.bilibili.com/player.html?bvid=BV15kj4z4Eju&page=1&autoplay=0"
+                    src="https://player.bilibili.com/player.html?bvid=BV15kj4z4Eju&page=1&autoplay=0"
+                    title="世界是对数的……吗？ — why log-ish effects show up everywhere"
+                    loading="lazy"
                     scrolling="no"
                     allowfullscreen="true">
                   </iframe>
@@ -108,7 +115,7 @@
         </p>
 
         <figure class="inline-figure">
-          <img src="/media/images/blog/review-budget/long-tail-distribution.svg" loading="lazy" decoding="async" alt="Log-log plot comparing power law and normal distributions" class="distribution-svg" />
+          <img src="/media/images/blog/review-budget/long-tail-distribution.svg" width="651" height="554" loading="lazy" decoding="async" alt="Log-log plot comparing power law and normal distributions" class="distribution-svg" />
           <figcaption>In log-log scale, power law appears as a straight line while normal drops sharply. The shaded region shows the "long tail" where power law persists.</figcaption>
         </figure>
 

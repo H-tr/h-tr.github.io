@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Projects · Hu Tianrun</title>
     <meta name="description" content="Robotics projects by Hu Tianrun, including millisecond motion planning libraries on OMPL and VAMP, a behavior cloning framework and a lab digital twin." />
     <link rel="canonical" href="https://h-tr.github.io/project/" />
@@ -17,22 +19,24 @@
     <meta property="og:image:alt" content="Portrait of Hu Tianrun" />
     <meta property="og:site_name" content="Hu Tianrun" />
     <link rel="icon" type="image/svg+xml" href="/media/images/icon.svg" />
+    <link rel="preload" as="image" href="/media/images/project/autolife-planning_poster.webp" type="image/webp" fetchpriority="high" />
     <link href="/css/theme.css" rel="stylesheet" />
     <link href="/css/site.css" rel="stylesheet" />
     <link href="/css/project.css" rel="stylesheet" />
+    <link rel="expect" href="#site-nav" blocking="render" />
     <script src="/js/theme.js"></script>
-    <script src="/js/site.js"></script>
-    <script data-goatcounter="https://h-tr.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+    <script async blocking="render" src="/js/site.js"></script>
+    <script data-goatcounter="https://h-tr.goatcounter.com/count" async fetchpriority="low" src="https://gc.zgo.at/count.js"></script>
   </head>
   <body>
     <header class="header">
       <h1>Project</h1>
     </header>
 
-    <nav>
+    <nav id="site-nav" aria-label="Primary">
       <a href="/">Home</a>
       <a href="/publication/">Publication</a>
-      <a href="/project/" class="active">Project<span class="nav-indicator" aria-hidden="true"></span></a>
+      <a href="/project/" class="active" aria-current="page">Project<span class="nav-indicator" aria-hidden="true"></span></a>
       <a href="/blog/">Blog</a>
       <a href="/teaching/">Service</a>
       <a href="/resume/">Resume</a>
@@ -42,10 +46,11 @@
       </button>
     </nav>
 
+    <main>
     <section class="project">
       <div class="project-item">
         <div class="project-media">
-          <video autoplay loop muted playsinline preload="metadata" poster="/media/images/project/autolife-planning_poster.jpg">
+          <video autoplay loop muted playsinline preload="metadata" width="800" height="468" poster="/media/images/project/autolife-planning_poster.webp">
             <source src="/media/videos/project/autolife-planning.mp4" type="video/mp4" />
           </video>
         </div>
@@ -111,7 +116,7 @@
 
       <div class="project-item">
         <div class="project-media">
-          <video loop muted playsinline preload="none" data-lazy poster="/media/images/project/behavior-cloning_poster.jpg">
+          <video loop muted playsinline preload="none" loading="lazy" data-lazy width="800" height="450" poster="/media/images/project/behavior-cloning_poster.webp">
             <source src="/media/videos/project/behavior-cloning.mp4" type="video/mp4" />
           </video>
         </div>
@@ -122,7 +127,7 @@
           </div>
           <div class="project-tldr"><span class="tldr-label">TL;DR</span> One imitation-learning framework across many teleoperation interfaces and robots, from collecting demonstrations to training ACT and diffusion policies.</div>
           <div class="project-links">
-            <a href="https://github.com/AdaCompNUS/RobotIL" target="_blank">
+            <a href="https://github.com/AdaCompNUS/RobotIL" target="_blank" rel="noopener noreferrer">
               <svg class="icon" viewBox="0 0 496 512" aria-hidden="true"><use href="/media/icons.svg#github"></use></svg>Code
             </a>
           </div>
@@ -143,18 +148,21 @@
             <a
               href="https://gaussian-splatting-toolkit.readthedocs.io/en/latest/"
               target="_blank"
+              rel="noopener noreferrer"
             >
               <svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/media/icons.svg#globe"></use></svg>Website
             </a>
             <a
               href="https://github.com/Gaussian-Splatting-Toolkit/Gaussian-Splatting-Toolkit"
               target="_blank"
+              rel="noopener noreferrer"
             >
               <svg class="icon" viewBox="0 0 496 512" aria-hidden="true"><use href="/media/icons.svg#github"></use></svg>GS Toolkit
             </a>
             <a
               href="https://github.com/AdaCompNUS/rls-digital-twin"
               target="_blank"
+              rel="noopener noreferrer"
             >
               <svg class="icon" viewBox="0 0 496 512" aria-hidden="true"><use href="/media/icons.svg#github"></use></svg>RLS Digital Twin
             </a>
@@ -199,5 +207,6 @@
       </div>
       -->
     </section>
+    </main>
   </body>
 </html>

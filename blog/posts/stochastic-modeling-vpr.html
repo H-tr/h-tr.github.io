@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Exploring Stochastic Modeling in Visual Place Recognition</title>
     <meta name="description" content="An experiment bringing VAE-style uncertainty modeling to visual place recognition, from formulation to why it did not work as planned and what it taught." />
     <link rel="canonical" href="https://h-tr.github.io/blog/posts/stochastic-modeling-vpr.html" />
@@ -21,6 +23,7 @@
     <link href="/css/blog.css" rel="stylesheet" />
 
     <!-- Applies the saved light or dark theme before the first paint -->
+    <link rel=\"expect\" href=\"#post-header\" blocking=\"render\" />
     <script src="/js/theme.js"></script>
   </head>
   <body>
@@ -29,7 +32,7 @@
         <svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="/media/icons.svg#arrow-left"></use></svg>Back to Blog
       </a>
 
-      <header class="blog-post-header">
+      <header class="blog-post-header" id="post-header">
         <h1 class="blog-post-title">
           Exploring Stochastic Modeling in Visual Place Recognition
         </h1>

@@ -190,8 +190,10 @@ h6 {
    js/site.js; the post names its headline here.
    ============================================ */
 
-@view-transition {
-  navigation: auto;
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
 }
 
 .blog-post-title {
@@ -341,16 +343,15 @@ h6 {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  @view-transition {
-    navigation: none;
-  }
-}
-
 .blog-post-content {
   font-family: var(--serif);
   line-height: 1.5;
   font-weight: 400;
+}
+
+.blog-post-content > .blog-section:nth-of-type(n + 3) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 36rem;
 }
 
 .blog-post-content p {
@@ -368,6 +369,7 @@ h6 {
   margin-top: 2.2rem;
   margin-bottom: 0.5rem;
   text-wrap: balance;
+  scroll-margin-top: 6rem;
 }
 
 .blog-post-content h2 {
@@ -460,6 +462,7 @@ h6 {
   padding: 1rem 0;
   border-top: 1px solid var(--nav-border);
   border-bottom: 1px solid var(--nav-border);
+  scroll-target-group: auto;
 }
 
 .toc-title {
@@ -483,17 +486,30 @@ h6 {
 }
 
 .toc-sublist {
+  interpolate-size: allow-keywords;
   margin: 0;
-  max-height: 0;
+  block-size: 0;
   overflow: hidden;
   opacity: 0;
-  transition: all 0.3s ease;
+  transition: block-size 0.3s ease, opacity 0.3s ease, margin 0.3s ease;
 }
 
-.toc-sublist.expanded {
-  max-height: 500px;
+:is(.toc-list > li:has(:target-current) > .toc-sublist, .toc-sublist.expanded) {
+  block-size: auto;
   opacity: 1;
   margin: 0.4rem 0 0.5rem 0;
+}
+
+@supports not (interpolate-size: allow-keywords) {
+  .toc-sublist {
+    block-size: auto;
+    max-height: 0;
+    transition: max-height 0.3s ease, opacity 0.3s ease, margin 0.3s ease;
+  }
+
+  :is(.toc-list > li:has(:target-current) > .toc-sublist, .toc-sublist.expanded) {
+    max-height: 500px;
+  }
 }
 
 .toc-sublist li {
@@ -508,7 +524,7 @@ h6 {
   margin-right: 1.5rem;
   padding: 0.2rem 0 0.2rem 0.8rem;
   border-left: 2px solid var(--rule);
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, border-color 0.2s ease;
   line-height: 1.4;
 }
 
@@ -527,15 +543,21 @@ h6 {
   border-left-color: var(--rule-strong);
 }
 
-.toc-link.active {
+.toc-link:is(:target-current, .active) {
   color: var(--ink);
   border-left-color: var(--ink);
 }
 
-.toc-link.toc-h3.active {
+.toc-link.toc-h3:is(:target-current, .active) {
   color: var(--text-soft);
   font-weight: 600;
   border-left-color: var(--link-underline);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toc-sublist {
+    transition: none;
+  }
 }
 
 @media (max-width: 1200px) {
@@ -651,12 +673,24 @@ h6 {
   overflow: hidden;
 }
 
+.svg-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
 .blog-tabs-track {
   display: flex;
   align-items: flex-start;
   width: 200%;
   transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-tabs-track {
+    transition: none;
+  }
 }
 
 .blog-tab-panel {
@@ -838,6 +872,12 @@ h6 {
   padding: 2rem 0;
   background: transparent;
   border-top: 1px solid var(--rule);
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 14rem;
+}
+
+.references-section {
+  contain-intrinsic-block-size: auto 48rem;
 }
 
 .citation-header,
@@ -888,7 +928,7 @@ h6 {
   padding: 0.1rem 0 0.1rem 2.5rem;
   position: relative;
   line-height: 1.6;
-  transition: all 0.2s ease;
+  transition: border-color 0.2s ease, padding-left 0.2s ease;
   border-left: 2px solid transparent;
 }
 
@@ -906,7 +946,7 @@ h6 {
   color: var(--faint);
   font-size: 0.9rem;
   font-weight: 400;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease;
 }
 
 .references-list li:hover::before {
@@ -921,15 +961,17 @@ h6 {
 .references-list a,
 .blog-post-content .references-list a {
   color: var(--text-color);
-  text-decoration: none;
-  border-bottom: 1px solid var(--rule-strong);
-  transition: border-color 0.2s ease;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 3px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
 
 .references-list a:hover,
 .blog-post-content .references-list a:hover {
   color: var(--ink);
-  border-color: var(--ink);
+  text-decoration-color: var(--ink);
 }
 
 /* ============================================
@@ -1199,6 +1241,10 @@ h6 {
 .blog-figure {
   margin: 2rem 0;
   text-align: center;
+}
+
+.blog-figure picture {
+  display: block;
 }
 
 .blog-figure img {

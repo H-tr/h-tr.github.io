@@ -3,17 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Building Stable and Consistent Robot Control for Learning</title>
     <meta name="description" content="A robot control framework combining velocity control, delta pose representations and null-space optimization to collect smooth, consistent data for learning." />
     <link rel="canonical" href="https://h-tr.github.io/blog/posts/teleoperation-control.html" />
-
-    <!-- Fonts (JetBrains Mono for code and labels, Fira Code for citation blocks) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fira+Code&family=JetBrains+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    />
 
     <!-- Site Assets -->
     <link rel="icon" type="image/svg+xml" href="/media/images/icon.svg" />
@@ -21,6 +15,7 @@
     <link href="/css/blog.css" rel="stylesheet" />
 
     <!-- Applies the saved light or dark theme before the first paint -->
+    <link rel=\"expect\" href=\"#post-header\" blocking=\"render\" />
     <script src="/js/theme.js"></script>
   </head>
   <body>
@@ -29,7 +24,7 @@
         <svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="/media/icons.svg#arrow-left"></use></svg>Back to Blog
       </a>
 
-      <header class="blog-post-header">
+      <header class="blog-post-header" id="post-header">
         <h1 class="blog-post-title">
           Building Stable and Consistent Robot Control for Learning
         </h1>

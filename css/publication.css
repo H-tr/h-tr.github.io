@@ -24,6 +24,11 @@
   border-bottom: none;
 }
 
+.publication-item:nth-child(n + 4) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 19rem;
+}
+
 .publication-media {
   width: 400px;
   height: 234px;

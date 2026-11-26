@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Does a Higher Score Mean a Better Robot?</title>
     <meta name="description" content="Foundation models now enter robot systems in four ways. This post formulates each as a POMDP design choice and asks what benchmark scores the inference each one requires." />
     <link rel="canonical" href="https://h-tr.github.io/blog/posts/higher-score-better-robot.html" />
@@ -21,6 +23,7 @@
     <link href="/css/blog.css" rel="stylesheet" />
 
     <!-- Applies the saved light or dark theme before the first paint -->
+    <link rel=\"expect\" href=\"#post-header\" blocking=\"render\" />
     <script src="/js/theme.js"></script>
   </head>
   <body>
@@ -29,7 +32,7 @@
         <svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="/media/icons.svg#arrow-left"></use></svg>Back to Blog
       </a>
 
-      <header class="blog-post-header">
+      <header class="blog-post-header" id="post-header">
         <div class="blog-post-kicker">Robot benchmarks</div>
         <h1 class="blog-post-title">Does a Higher Score Mean a Better Robot?</h1>
         <p class="blog-post-dek">Foundation models now write, plan, and act inside robot systems. A POMDP view shows what each design asks the model to infer, and a benchmark should score that inference on hidden tasks and check its scores against real robots.</p>

@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Why is Mobile Manipulation So Hard?</title>
     <meta name="description" content="Mobile manipulation is tightly coupled in space, time and grounding, yet we must split it into modules. Why that decomposition is lossy and what to do about it." />
     <link rel="canonical" href="https://h-tr.github.io/blog/posts/mobile-manipulation-complexity.html" />
@@ -22,6 +24,7 @@
     <link href="/css/blog.css" rel="stylesheet" />
 
     <!-- Applies the saved light or dark theme before the first paint -->
+    <link rel=\"expect\" href=\"#post-header\" blocking=\"render\" />
     <script src="/js/theme.js"></script>
 </head>
 
@@ -31,7 +34,7 @@
             <svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="/media/icons.svg#arrow-left"></use></svg>Back to Blog
         </a>
 
-        <header class="blog-post-header">
+        <header class="blog-post-header" id="post-header">
             <h1 class="blog-post-title">
                 Why is Mobile Manipulation So Hard?
             </h1>
@@ -350,7 +353,7 @@
 
 
                 <p>
-                    As a <a href="https://anxingxiao.com/" target="_blank">colleague</a> once said: planning people are
+                    As a <a href="https://anxingxiao.com/" target="_blank" rel="noopener noreferrer">colleague</a> once said: planning people are
                     overconfident about planning, and learning people are overconfident about learning. <strong>The real
                         situation is that it's impossible to formulate everything clearly, and equally impossible to
                         learn everything without carefully thinking about what exactly we're learning.</strong>

@@ -97,7 +97,12 @@ h2.resume-name {
   align-items: start;
 }
 
+.experience-item picture {
+  display: block;
+}
+
 .experience-item img {
+  display: block;
   width: 64px;
   height: 64px;
   object-fit: contain;
@@ -193,6 +198,7 @@ h2.resume-name {
   text-decoration-thickness: 1px;
   text-decoration-color: var(--link-underline);
   text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s ease;
 }
 
 .award-item-with-logo a:hover {

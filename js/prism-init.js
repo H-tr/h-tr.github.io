@@ -9,6 +9,14 @@
  */
 (function () {
   const PRISM_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0';
+  const PRISM_SRI = {
+    core: 'sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==',
+    python: 'sha512-AKaNmg8COK0zEbjTdMHJAPJ0z6VeNqvRvH4/d5M4sHJbQQUToMBtodq4HaV4fa+WV2UTfoperElm66c9/8cKmQ==',
+    bash: 'sha512-whYhDwtTmlC/NpZlCr6PSsAaLOrfjVg/iXAnC4H/dtiHawpShhT2SlIMbpIhT/IL/NrpdMm+Hq2C13+VKpHTYw==',
+    yaml: 'sha512-6O/PZimM3TD1NN3yrazePA4AbZrPcwt1QCGJrVY7WoHDJROZFc9TlBvIKMe+QfqgcslW4lQeBzNJEJvIMC8WhA==',
+    json: 'sha512-QXFMVAusM85vUYDaNgcYeU3rzSlc+bTV4JvkfJhjxSHlQEo+ig53BtnGkvFTiNJh8D+wv6uWAQ2vJaVmxe8d3w==',
+    lisp: 'sha512-W461RnQzrhSCQQMfEGFKOHbK2DuJTVxrXs2PzctPaxV3A+qPB/TcnMgucSsBNkyccNK8VoENBsAnbf/SuBE71g==',
+  };
 
   // Grammars on top of those in prism.min.js (markup, css, clike, javascript).
   // Only the ones a page uses are fetched, in parallel, so none of them may
@@ -33,11 +41,16 @@
     return svg;
   }
 
-  function loadScript(src) {
+  function loadScript(src, integrity) {
     return new Promise((resolve, reject) => {
       const s = document.createElement('script');
       s.src = src;
       s.async = true; // not queued behind KaTeX's ordered scripts (js/blog.js)
+      if (integrity) {
+        s.integrity = integrity;
+        s.crossOrigin = 'anonymous';
+        s.referrerPolicy = 'no-referrer';
+      }
       s.onload = () => resolve();
       s.onerror = () => reject(new Error(`Failed to load ${src}`));
       document.head.appendChild(s);
@@ -47,6 +60,7 @@
   function attachCopyButtons() {
     document.querySelectorAll('pre > code[class*="language-"]').forEach(codeBlock => {
       const pre = codeBlock.parentElement;
+      if (!pre.hasAttribute('tabindex')) pre.tabIndex = 0;
       if (pre.parentElement.classList.contains('code-toolbar')) return;
 
       const wrapper = document.createElement('div');
@@ -91,9 +105,9 @@
 
   (async () => {
     try {
-      await loadScript(`${PRISM_CDN}/prism.min.js`);
+      await loadScript(`${PRISM_CDN}/prism.min.js`, PRISM_SRI.core);
       await Promise.all(used.map(l =>
-        loadScript(`${PRISM_CDN}/components/prism-${l}.min.js`).catch(e => console.warn(e.message))
+        loadScript(`${PRISM_CDN}/components/prism-${l}.min.js`, PRISM_SRI[l]).catch(e => console.warn(e.message))
       ));
       Prism.highlightAll();
       attachCopyButtons();

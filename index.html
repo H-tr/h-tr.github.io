@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Hu Tianrun (胡天润) · Robotics PhD Student at NUS</title>
     <meta name="description" content="Hu Tianrun (胡天润) is a PhD student at NUS School of Computing, building mobile manipulation robots that reason, look and act in unknown, changing environments." />
     <link rel="canonical" href="https://h-tr.github.io/" />
@@ -23,9 +25,10 @@
     <link href="/css/theme.css" rel="stylesheet" />
     <link href="/css/site.css" rel="stylesheet" />
     <link href="/css/home.css" rel="stylesheet" />
+    <link rel="expect" href="#site-nav" blocking="render" />
     <script src="/js/theme.js"></script>
-    <script src="/js/site.js"></script>
-    <script data-goatcounter="https://h-tr.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+    <script async blocking="render" src="/js/site.js"></script>
+    <script data-goatcounter="https://h-tr.goatcounter.com/count" async fetchpriority="low" src="https://gc.zgo.at/count.js"></script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -90,14 +93,18 @@
   </head>
   <body>
     <header class="header">
-      <img
-        src="/media/images/profile/profile.jpg"
-        alt="Hu Tianrun"
-        class="profile-image"
-        width="540"
-        height="720"
-        fetchpriority="high"
-      />
+      <picture>
+        <source srcset="/media/images/profile/profile.avif" type="image/avif" />
+        <source srcset="/media/images/profile/profile.webp" type="image/webp" />
+        <img
+          src="/media/images/profile/profile.jpg"
+          alt="Hu Tianrun"
+          class="profile-image"
+          width="540"
+          height="720"
+          fetchpriority="high"
+        />
+      </picture>
       <div class="header-content">
         <h1>Hu Tianrun <span class="name-zh" lang="zh-Hans">胡天润</span></h1>
         <p class="header-role">PhD Student &middot; School of Computing @ NUS</p>
@@ -118,8 +125,8 @@
       </div>
     </header>
 
-    <nav>
-      <a href="/" class="active">Home<span class="nav-indicator" aria-hidden="true"></span></a>
+    <nav id="site-nav" aria-label="Primary">
+      <a href="/" class="active" aria-current="page">Home<span class="nav-indicator" aria-hidden="true"></span></a>
       <a href="/publication/">Publication</a>
       <a href="/project/">Project</a>
       <a href="/blog/">Blog</a>
@@ -131,6 +138,7 @@
       </button>
     </nav>
 
+    <main>
     <section class="about">
       <h2>About Me</h2>
       <p>
@@ -275,6 +283,7 @@
       </details>
 
     </section>
+    </main>
 
     <footer class="site-footer">
       <div class="footer-block">

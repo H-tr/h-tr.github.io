@@ -224,8 +224,10 @@ nav a:active {
    html.pt-fallback fade below, driven by js/site.js.
    ============================================ */
 
-@view-transition {
-  navigation: auto;
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
 }
 
 ::view-transition-group(*) {
@@ -315,22 +317,12 @@ html.pt-fallback.pt-exit body {
   transition-duration: 180ms;
 }
 
-/* Gentle color easing everywhere unless a rule sets its own transition */
+/* Gentle color easing for plain links */
 a {
   transition: color 200ms ease;
 }
 
-*, *::before, *::after {
-  transition-property: background-color, border-color, color, opacity, transform;
-  transition-duration: 100ms;
-  transition-timing-function: ease-in-out;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  @view-transition {
-    navigation: none;
-  }
-
   .nav-indicator,
   .theme-toggle,
   html.pt-fallback body {

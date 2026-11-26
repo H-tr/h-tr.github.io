@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Resume · Hu Tianrun</title>
     <meta name="description" content="Resume of Hu Tianrun, a computer science PhD student at NUS, with education, research and industry experience, awards and a downloadable PDF version." />
     <link rel="canonical" href="https://h-tr.github.io/resume/" />
@@ -20,28 +22,30 @@
     <link href="/css/theme.css" rel="stylesheet" />
     <link href="/css/site.css" rel="stylesheet" />
     <link href="/css/resume.css" rel="stylesheet" />
+    <link rel="expect" href="#site-nav" blocking="render" />
     <script src="/js/theme.js"></script>
-    <script src="/js/site.js"></script>
-    <script data-goatcounter="https://h-tr.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+    <script async blocking="render" src="/js/site.js"></script>
+    <script data-goatcounter="https://h-tr.goatcounter.com/count" async fetchpriority="low" src="https://gc.zgo.at/count.js"></script>
   </head>
   <body>
     <header class="header">
       <h1>Resume</h1>
     </header>
 
-    <nav>
+    <nav id="site-nav" aria-label="Primary">
       <a href="/">Home</a>
       <a href="/publication/">Publication</a>
       <a href="/project/">Project</a>
       <a href="/blog/">Blog</a>
       <a href="/teaching/">Service</a>
-      <a href="/resume/" class="active">Resume<span class="nav-indicator" aria-hidden="true"></span></a>
+      <a href="/resume/" class="active" aria-current="page">Resume<span class="nav-indicator" aria-hidden="true"></span></a>
       <button class="theme-toggle" type="button" aria-label="Switch to dark theme" hidden>
         <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       </button>
     </nav>
 
+    <main>
     <h2 class="resume-name">Hu Tianrun</h2>
 
     <div class="contact-info">
@@ -90,7 +94,7 @@
       <h2>Education</h2>
       <ul class="experience-list">
         <li class="experience-item">
-          <img src="/media/images/NUS_emblem.svg" alt="NUS crest" />
+          <img src="/media/images/NUS_emblem.svg" alt="NUS crest" width="64" height="64" decoding="async" />
           <div class="experience-details">
             <div class="experience-date">Aug 2026 &ndash; Present</div>
             <div class="experience-title">
@@ -101,7 +105,7 @@
           </div>
         </li>
         <li class="experience-item">
-          <img src="/media/images/NTU_emblem.svg" alt="NTU crest" />
+          <img src="/media/images/NTU_emblem.svg" alt="NTU crest" width="64" height="64" decoding="async" />
           <div class="experience-details">
             <div class="experience-date">Jul 2020 &ndash; Jul 2024</div>
             <div class="experience-title">
@@ -119,7 +123,11 @@
       <h2>Research & Professional Experience</h2>
       <ul class="experience-list">
         <li class="experience-item">
-          <img src="/media/images/Stanford_logo.png" alt="Stanford University Logo" loading="lazy" decoding="async" />
+          <picture>
+            <source srcset="/media/images/Stanford_logo.avif" type="image/avif" />
+            <source srcset="/media/images/Stanford_logo.webp" type="image/webp" />
+            <img src="/media/images/Stanford_logo.png" alt="Stanford University Logo" width="64" height="64" loading="lazy" decoding="async" />
+          </picture>
           <div class="experience-details">
             <div class="experience-date">Jul 2026 &ndash; Present</div>
             <div class="experience-title">
@@ -134,8 +142,8 @@
         </li>
         <li class="experience-item">
           <div class="logo-container">
-            <img src="/media/images/NUS_emblem.svg" alt="NUS crest" loading="lazy" decoding="async" />
-            <img src="/media/images/SSI_emblem.svg" alt="SSI emblem" loading="lazy" decoding="async" />
+            <img src="/media/images/NUS_emblem.svg" alt="NUS crest" width="64" height="64" loading="lazy" decoding="async" />
+            <img src="/media/images/SSI_emblem.svg" alt="SSI emblem" width="64" height="64" loading="lazy" decoding="async" />
           </div>
           <div class="experience-details">
             <div class="experience-date">Aug 2024 &ndash; Jul 2026</div>
@@ -149,7 +157,7 @@
           </div>
         </li>
         <li class="experience-item">
-          <img src="/media/images/NUS_emblem.svg" alt="NUS crest" loading="lazy" decoding="async" />
+          <img src="/media/images/NUS_emblem.svg" alt="NUS crest" width="64" height="64" loading="lazy" decoding="async" />
           <div class="experience-details">
             <div class="experience-date">Sep 2023 &ndash; Jun 2024</div>
             <div class="experience-title">
@@ -162,7 +170,10 @@
           </div>
         </li>
         <li class="experience-item">
-          <img src="/media/images/continental_logo.png" alt="Continental Logo" loading="lazy" decoding="async" />
+          <picture>
+            <source srcset="/media/images/continental_logo.webp" type="image/webp" />
+            <img src="/media/images/continental_logo.png" alt="Continental Logo" width="64" height="64" loading="lazy" decoding="async" />
+          </picture>
           <div class="experience-details">
             <div class="experience-date">Jan 2023 &ndash; Jun 2023</div>
             <div class="experience-title">
@@ -193,7 +204,7 @@
               A*STAR Graduate Academy, 2026
             </div>
           </div>
-          <img src="/media/images/astar/astar-logo.svg" alt="A*STAR" loading="lazy" decoding="async" />
+          <img src="/media/images/astar/astar-logo.svg" alt="A*STAR" width="96" height="48" loading="lazy" decoding="async" />
         </li>
         <li class="award-item">
           <strong
@@ -212,5 +223,6 @@
         </li>
       </ul>
     </section>
+    </main>
   </body>
 </html>

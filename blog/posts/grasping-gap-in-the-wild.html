@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>The Grasping Gap in the Wild</title>
     <meta name="description" content="Failure analysis of a visibility-aware mobile grasping system. 43.5% of grasp failures come from geometrically good grasps that the robot cannot execute." />
     <link rel="canonical" href="https://h-tr.github.io/blog/posts/grasping-gap-in-the-wild.html" />
@@ -22,6 +24,7 @@
     <link href="/css/blog.css" rel="stylesheet" />
 
     <!-- Applies the saved light or dark theme before the first paint -->
+    <link rel=\"expect\" href=\"#post-header\" blocking=\"render\" />
     <script src="/js/theme.js"></script>
 </head>
 
@@ -31,7 +34,7 @@
             <svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="/media/icons.svg#arrow-left"></use></svg>Back to Blog
         </a>
 
-        <header class="blog-post-header">
+        <header class="blog-post-header" id="post-header">
             <h1 class="blog-post-title">
                 The Grasping Gap in the Wild
             </h1>
@@ -51,8 +54,12 @@
                     And yet, <strong>pick and place is far from solved.</strong>
                 </p>
                 <figure class="blog-figure">
-                    <img src="/media/images/visibility-mobile-grasping/trajectory_figure.webp" width="1820" height="943"
-                         alt="Visibility-aware mobile grasping: the robot plans a trajectory toward a target while a chair appears in its path, triggering replanning">
+                    <picture>
+                        <source srcset="/media/images/visibility-mobile-grasping/trajectory_figure.avif" type="image/avif" />
+                        <img src="/media/images/visibility-mobile-grasping/trajectory_figure.webp" width="1820" height="943"
+                             fetchpriority="high"
+                             alt="Visibility-aware mobile grasping: the robot plans a trajectory toward a target while a chair appears in its path, triggering replanning">
+                    </picture>
                     <figcaption>
                         Our mobile grasping system in action. The robot approaches a target object while a chair
                         suddenly appears in its path. Through continuous active perception and whole-body replanning,
@@ -61,7 +68,7 @@
                 </figure>
                 <p>
                     In our recent work,
-                    <a href="https://visibility-aware-mobile-grasping.github.io/" target="_blank">Visibility-Aware Mobile Grasping</a>,
+                    <a href="https://visibility-aware-mobile-grasping.github.io/" target="_blank" rel="noopener noreferrer">Visibility-Aware Mobile Grasping</a>,
                     we built a mobile grasping system that can grasp objects from arbitrary positions in real, dynamic
                     environments. The system integrates active perception, whole-body motion planning, and adaptive
                     subgoal generation to handle the full perceive-plan-grasp pipeline. We evaluated it across 400
@@ -415,7 +422,7 @@
                     <li>
                         Hu, T., Xiao, A., Hsu, D., & Zhang, H. (2025). Visibility-Aware Mobile Grasping in Dynamic
                         Environments. arXiv preprint.
-                        <a href="https://visibility-aware-mobile-grasping.github.io/" target="_blank">[Website]</a>
+                        <a href="https://visibility-aware-mobile-grasping.github.io/" target="_blank" rel="noopener noreferrer">[Website]</a>
                     </li>
                     <li>
                         Fang, H. S., Wang, C., Fang, H., Gou, M., Liu, J., Yan, H., ... & Lu, C. (2023). AnyGrasp:

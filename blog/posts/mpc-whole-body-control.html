@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Making Robots Move Naturally: Our Whole-Body Controller for Mobile Manipulators</title>
     <meta name="description" content="A whole-body MPC controller that tracks trajectories with the arm and mobile base in one optimization, using control barrier functions to avoid obstacles." />
     <link rel="canonical" href="https://h-tr.github.io/blog/posts/mpc-whole-body-control.html" />
@@ -21,6 +23,7 @@
     <link href="/css/blog.css" rel="stylesheet" />
 
     <!-- Applies the saved light or dark theme before the first paint -->
+    <link rel=\"expect\" href=\"#post-header\" blocking=\"render\" />
     <script src="/js/theme.js"></script>
   </head>
   <body>
@@ -29,7 +32,7 @@
         <svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="/media/icons.svg#arrow-left"></use></svg>Back to Blog
       </a>
 
-      <header class="blog-post-header">
+      <header class="blog-post-header" id="post-header">
         <h1 class="blog-post-title">
           Making Robots Move Naturally: Our Whole-Body Controller for Holistic Mobile Manipulators
         </h1>
@@ -457,13 +460,14 @@ self.opti.solver('ipopt', opts)</code></pre>
         <div class="result-figure" style="text-align: center; margin: 2rem auto;">
           <video
             src="/media/videos/blog/mpc-controller/mpc_controller_fast.mp4"
-            poster="/media/images/blog/mpc-controller/mpc_controller_fast_poster.jpg"
+            poster="/media/images/blog/mpc-controller/mpc_controller_fast_poster.webp"
             width="640"
             height="360"
             loop
             muted
             playsinline
             preload="none"
+            loading="lazy"
             data-lazy
             aria-label="Whole-body MPC controller demonstration"
             style="max-width: 80%; height: auto; margin: 0 auto;"

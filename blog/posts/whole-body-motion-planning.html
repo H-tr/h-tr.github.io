@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>How to Plan Whole-Body Motion in ~1 ms</title>
     <meta name="description" content="Engineering notes on whole-body motion planning in about a millisecond, pairing an OMPL front end with a VAMP backend on the 24 DoF Autolife and 11 DoF Fetch." />
     <link rel="canonical" href="https://h-tr.github.io/blog/posts/whole-body-motion-planning.html" />
@@ -24,6 +26,7 @@
     <link href="/css/references.css" rel="stylesheet" />
 
     <!-- Applies the saved light or dark theme before the first paint -->
+    <link rel=\"expect\" href=\"#post-header\" blocking=\"render\" />
     <script src="/js/theme.js"></script>
 </head>
 
@@ -33,7 +36,7 @@
             <svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="/media/icons.svg#arrow-left"></use></svg>Back to Blog
         </a>
 
-        <header class="blog-post-header">
+        <header class="blog-post-header" id="post-header">
             <h1 class="blog-post-title">
                 How to Plan Whole-Body Motion in ~1 ms
             </h1>
@@ -48,12 +51,12 @@
                     <source src="https://adacompnus.github.io/Autolife-Planning/assets/rls_pick_place.mp4"
                         type="video/mp4">
                     Your browser does not support embedded video. See the
-                    <a href="https://adacompnus.github.io/Autolife-Planning/" target="_blank">Autolife-Planning docs</a>.
+                    <a href="https://adacompnus.github.io/Autolife-Planning/" target="_blank" rel="noopener noreferrer">Autolife-Planning docs</a>.
                 </video>
                 <figcaption>
                     Autolife (24 DoF) performing a pick-and-place under whole-body planning (5&times; preview).
                     Full documentation and benchmarks on the
-                    <a href="https://adacompnus.github.io/Autolife-Planning/" target="_blank">Autolife-Planning docs</a>.
+                    <a href="https://adacompnus.github.io/Autolife-Planning/" target="_blank" rel="noopener noreferrer">Autolife-Planning docs</a>.
                 </figcaption>
             </figure>
 
@@ -70,7 +73,7 @@
                 <p>
                     The problem is structurally hard for two reasons. A modest platform like Fetch already
                     lives in \(\mathbb{R}^{11}\); a bimanual platform like
-                    <a href="https://github.com/AdaCompNUS/Autolife-Planning" target="_blank">Autolife</a> reaches
+                    <a href="https://github.com/AdaCompNUS/Autolife-Planning" target="_blank" rel="noopener noreferrer">Autolife</a> reaches
                     24 DoF with head and torso, and in that regime sampling-based planners are dominated by
                     collision-check cost. On top of the dimensionality, the subspaces are
                     <em>heterogeneous</em>: the arm is a holonomic Euclidean space, but a non-holonomic base
@@ -86,7 +89,7 @@
                     where the bottleneck actually sits, and the architecture we settled on: OMPL [1]
                     as the front end, VAMP [2] as a vectorized FK and collision backend, with extensions for
                     subgroup, manifold, cost-space, and non-holonomic planning. The same stack runs on
-                    <a href="https://github.com/AdaCompNUS/Autolife-Planning" target="_blank"><strong>Autolife
+                    <a href="https://github.com/AdaCompNUS/Autolife-Planning" target="_blank" rel="noopener noreferrer"><strong>Autolife
                     (24 DoF)</strong></a> and <strong>Fetch (11 DoF)</strong> at millisecond-level query
                     times that, to our knowledge, are faster than any other whole-body planner in the
                     literature.
@@ -238,19 +241,19 @@
                 <p>
                     <strong>Learned samplers: keep the sampling-based skeleton, replace the uniform sampler
                     with a neural one.</strong>
-                    <a href="https://arxiv.org/abs/2405.11317" target="_blank"><strong>Neural Randomized
+                    <a href="https://arxiv.org/abs/2405.11317" target="_blank" rel="noopener noreferrer"><strong>Neural Randomized
                     Planner (NRP)</strong></a> [4] by
-                    <a href="https://lyfkyle.github.io/" target="_blank">Yunfan Lu</a>,
-                    <a href="https://www.comp.nus.edu.sg/~dyhsu/" target="_blank">David Hsu</a>,
-                    <a href="https://cindycia.github.io/" target="_blank">Panpan Cai</a> and colleagues
+                    <a href="https://lyfkyle.github.io/" target="_blank" rel="noopener noreferrer">Yunfan Lu</a>,
+                    <a href="https://www.comp.nus.edu.sg/~dyhsu/" target="_blank" rel="noopener noreferrer">David Hsu</a>,
+                    <a href="https://cindycia.github.io/" target="_blank" rel="noopener noreferrer">Panpan Cai</a> and colleagues
                     pioneered this for whole-body mobile manipulation: a local neural sampler proposes
                     promising configurations, and the global sampling-based planner stitches these local
                     distributions together by exploiting geometric similarity between neighborhoods.
                     <span class="lit-pro">It transfers zero-shot to a real robot in novel household scenes, a
                     genuinely strong result.</span> Xu, Wong,
-                    <a href="https://ecefeigao.wordpress.com/" target="_blank">Fei Gao</a> and colleagues at
-                    the <a href="http://zju-fast.com/" target="_blank">ZJU FAST Lab</a> pushed this further
-                    with a <a href="https://arxiv.org/abs/2604.04166" target="_blank"><em>primitive-based
+                    <a href="https://ecefeigao.wordpress.com/" target="_blank" rel="noopener noreferrer">Fei Gao</a> and colleagues at
+                    the <a href="http://zju-fast.com/" target="_blank" rel="noopener noreferrer">ZJU FAST Lab</a> pushed this further
+                    with a <a href="https://arxiv.org/abs/2604.04166" target="_blank" rel="noopener noreferrer"><em>primitive-based
                     truncated diffusion</em> trajectory generator</a> [5] for differential-drive mobile
                     manipulators, using the diffusion posterior as a distribution-aware sampler.
                     <span class="lit-con">The catch for both is that the learned component is tied to a
@@ -264,7 +267,7 @@
                 <p>
                     <strong>Trajectory optimization: give up sampling, cast planning as batched GPU
                     optimization.</strong> NVIDIA's
-                    <a href="https://curobo.org/" target="_blank">cuRobo</a> [6] solves many-seed trajectory
+                    <a href="https://curobo.org/" target="_blank" rel="noopener noreferrer">cuRobo</a> [6] solves many-seed trajectory
                     optimization with gradient descent, L-BFGS and MPPI on GPU, and
                     <span class="lit-pro">reports 53 ms average planning times on a workstation: excellent
                     for short-horizon, locally-smooth problems and a strong baseline for arm
@@ -278,9 +281,9 @@
                 <p>
                     <strong>Hierarchical decomposition: split the problem. Plan the base in 2D, then plan
                     the arm in 7D.</strong>
-                    <a href="https://robotics-star.com/REMANI-Planner/" target="_blank">REMANI</a> [7], by Wu,
-                    <a href="https://ecefeigao.wordpress.com/" target="_blank">Fei Gao</a>,
-                    <a href="https://boyuzhou.net/" target="_blank">Boyu Zhou</a> and colleagues, is a strong
+                    <a href="https://robotics-star.com/REMANI-Planner/" target="_blank" rel="noopener noreferrer">REMANI</a> [7], by Wu,
+                    <a href="https://ecefeigao.wordpress.com/" target="_blank" rel="noopener noreferrer">Fei Gao</a>,
+                    <a href="https://boyuzhou.net/" target="_blank" rel="noopener noreferrer">Boyu Zhou</a> and colleagues, is a strong
                     representative: an environment-adaptive search over the base plus spatial-temporal
                     optimization over the arm,
                     <span class="lit-pro">capable of generating high-quality trajectories in real time.</span>
@@ -296,10 +299,10 @@
                 <p>
                     <strong>VAMP: the most important recent change is not an algorithm but a data
                     structure. Rewrite FK and collision checking for SIMD.</strong>
-                    <a href="https://arxiv.org/abs/2309.14545" target="_blank"><strong>VAMP</strong></a> [2]
+                    <a href="https://arxiv.org/abs/2309.14545" target="_blank" rel="noopener noreferrer"><strong>VAMP</strong></a> [2]
                     (Vectorized Sampling-Based Motion Planning) by
-                    <a href="https://wbthomason.com/" target="_blank">Wil Thomason</a>, Zachary Kingston and
-                    <a href="https://www.cs.rice.edu/~kavraki/" target="_blank">Lydia Kavraki</a> rewrote
+                    <a href="https://wbthomason.com/" target="_blank" rel="noopener noreferrer">Wil Thomason</a>, Zachary Kingston and
+                    <a href="https://www.cs.rice.edu/~kavraki/" target="_blank" rel="noopener noreferrer">Lydia Kavraki</a> rewrote
                     forward kinematics and collision checking around a struct-of-arrays layout that maps
                     cleanly onto SIMD lanes, and
                     <span class="lit-pro">pushed motion planning for a Panda arm from milliseconds into the
@@ -418,7 +421,7 @@
                 </figure>
 
                 <p>
-                    <a href="https://ompl.kavrakilab.org/" target="_blank">OMPL</a> [1] is the front end for
+                    <a href="https://ompl.kavrakilab.org/" target="_blank" rel="noopener noreferrer">OMPL</a> [1] is the front end for
                     the same reason nobody rewrites their own BLAS: 26 planners (RRT, RRT-Connect, RRT*, PRM,
                     BIT*, AIT*, KPIECE, EST, SBL, ...), a well-factored C-space abstraction, goal regions,
                     projections, and the <code class="language-cpp">ProjectedStateSpace</code> /
@@ -427,7 +430,7 @@
                     <code class="language-cpp">StateValidityChecker</code> is called one state at a time, and
                     under typical FCL/MoveIt plumbing a single check runs tens to hundreds of microseconds,
                     which dominates every other cost on a 24-DoF robot.
-                    <a href="https://github.com/KavrakiLab/vamp" target="_blank">VAMP</a> is what we plug in
+                    <a href="https://github.com/KavrakiLab/vamp" target="_blank" rel="noopener noreferrer">VAMP</a> is what we plug in
                     behind it: a single check drops to ~3 μs including the Python binding, batched checks hit
                     8.5&times; on top of that, and with the bottleneck gone RRT-Connect returns whole-body
                     paths in ~1.1 ms median across 7-, 14-, and 24-DoF configurations of Autolife. A thin
@@ -474,7 +477,7 @@ path = planner.plan(start, goal, pointcloud=pc)
 
                 <div class="video-single" style="max-width: 100%;">
                     <div class="video-embed">
-                        <video controls muted playsinline preload="metadata" loop
+                        <video controls muted playsinline preload="metadata" loading="lazy" width="640" height="360" loop
                             style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
                             <source
                                 src="https://adacompnus.github.io/Autolife-Planning/assets/subgroup_planning.mp4"
@@ -524,7 +527,7 @@ path = planner.plan(start, goal, pointcloud=pc)
                 <div class="manifold-grid">
                 <figure class="manifold-case">
                     <div class="manifold-case__video">
-                        <video controls muted playsinline preload="metadata" loop>
+                        <video controls muted playsinline preload="metadata" loading="lazy" width="640" height="360" loop>
                             <source src="https://adacompnus.github.io/Autolife-Planning/assets/constrained_plane.mp4"
                                 type="video/mp4">
                         </video>
@@ -547,7 +550,7 @@ path = planner.plan(start, goal, pointcloud=pc)
 
                 <figure class="manifold-case">
                     <div class="manifold-case__video">
-                        <video controls muted playsinline preload="metadata" loop>
+                        <video controls muted playsinline preload="metadata" loading="lazy" width="640" height="360" loop>
                             <source
                                 src="https://adacompnus.github.io/Autolife-Planning/assets/constrained_plane_obstacle.mp4"
                                 type="video/mp4">
@@ -571,7 +574,7 @@ path = planner.plan(start, goal, pointcloud=pc)
 
                 <figure class="manifold-case">
                     <div class="manifold-case__video">
-                        <video controls muted playsinline preload="metadata" loop>
+                        <video controls muted playsinline preload="metadata" loading="lazy" width="640" height="360" loop>
                             <source
                                 src="https://adacompnus.github.io/Autolife-Planning/assets/constrained_orientation_lock.mp4"
                                 type="video/mp4">
@@ -600,7 +603,7 @@ path = planner.plan(start, goal, pointcloud=pc)
 
                 <figure class="manifold-case">
                     <div class="manifold-case__video">
-                        <video controls muted playsinline preload="metadata" loop>
+                        <video controls muted playsinline preload="metadata" loading="lazy" width="640" height="360" loop>
                             <source
                                 src="https://adacompnus.github.io/Autolife-Planning/assets/constrained_line_horizontal.mp4"
                                 type="video/mp4">
@@ -631,7 +634,7 @@ path = planner.plan(start, goal, pointcloud=pc)
 
                 <figure class="manifold-case">
                     <div class="manifold-case__video">
-                        <video controls muted playsinline preload="metadata" loop>
+                        <video controls muted playsinline preload="metadata" loading="lazy" width="640" height="360" loop>
                             <source
                                 src="https://adacompnus.github.io/Autolife-Planning/assets/constrained_line_vertical.mp4"
                                 type="video/mp4">
@@ -683,7 +686,7 @@ path = planner.plan(start, goal, pointcloud=pc)
                 <div class="manifold-grid">
                 <figure class="manifold-case">
                     <div class="manifold-case__video">
-                        <video controls muted playsinline preload="metadata" loop>
+                        <video controls muted playsinline preload="metadata" loading="lazy" width="640" height="360" loop>
                             <source src="https://adacompnus.github.io/Autolife-Planning/assets/cost_plane.mp4"
                                 type="video/mp4">
                         </video>
@@ -706,7 +709,7 @@ path = planner.plan(start, goal, pointcloud=pc)
 
                 <figure class="manifold-case">
                     <div class="manifold-case__video">
-                        <video controls muted playsinline preload="metadata" loop>
+                        <video controls muted playsinline preload="metadata" loading="lazy" width="640" height="360" loop>
                             <source
                                 src="https://adacompnus.github.io/Autolife-Planning/assets/cost_orientation_lock.mp4"
                                 type="video/mp4">
@@ -735,7 +738,7 @@ path = planner.plan(start, goal, pointcloud=pc)
 
                 <figure class="manifold-case">
                     <div class="manifold-case__video">
-                        <video controls muted playsinline preload="metadata" loop>
+                        <video controls muted playsinline preload="metadata" loading="lazy" width="640" height="360" loop>
                             <source
                                 src="https://adacompnus.github.io/Autolife-Planning/assets/cost_line_horizontal.mp4"
                                 type="video/mp4">
@@ -766,7 +769,7 @@ path = planner.plan(start, goal, pointcloud=pc)
 
                 <figure class="manifold-case">
                     <div class="manifold-case__video">
-                        <video controls muted playsinline preload="metadata" loop>
+                        <video controls muted playsinline preload="metadata" loading="lazy" width="640" height="360" loop>
                             <source
                                 src="https://adacompnus.github.io/Autolife-Planning/assets/cost_line_vertical.mp4"
                                 type="video/mp4">
@@ -949,10 +952,10 @@ path = planner.plan(start, goal)   # 11-DoF whole-body path</code></pre>
                 </ul>
                 <p>
                     We release both stacks as reference implementations:
-                    <a href="https://github.com/AdaCompNUS/Autolife-Planning" target="_blank">Autolife-Planning</a> for
+                    <a href="https://github.com/AdaCompNUS/Autolife-Planning" target="_blank" rel="noopener noreferrer">Autolife-Planning</a> for
                     the 24-DoF bimanual platform, and our VAMP fork in
-                    <a href="https://github.com/AdaCompNUS/vamp" target="_blank">AdaCompNUS/vamp</a> with the
-                    <a href="https://github.com/AdaCompNUS/rls-digital-twin" target="_blank">rls-digital-twin</a>
+                    <a href="https://github.com/AdaCompNUS/vamp" target="_blank" rel="noopener noreferrer">AdaCompNUS/vamp</a> with the
+                    <a href="https://github.com/AdaCompNUS/rls-digital-twin" target="_blank" rel="noopener noreferrer">rls-digital-twin</a>
                     companion for Fetch. We hope they are useful as starting points.
                 </p>
                 <p>
@@ -988,13 +991,13 @@ path = planner.plan(start, goal)   # 11-DoF whole-body path</code></pre>
                     <li id="ref-1">
                         S&#x15F;ucan, I. A., Moll, M., &amp; Kavraki, L. E. (2012). The Open Motion Planning
                         Library. <em>IEEE Robotics &amp; Automation Magazine</em>, 19(4), 72&ndash;82.
-                        <a href="https://ompl.kavrakilab.org/" target="_blank">[Website]</a>
+                        <a href="https://ompl.kavrakilab.org/" target="_blank" rel="noopener noreferrer">[Website]</a>
                     </li>
                     <li id="ref-2">
                         Thomason, W., Kingston, Z., &amp; Kavraki, L. E. (2024). Motions in Microseconds via
                         Vectorized Sampling-Based Planning. In <em>IEEE International Conference on Robotics
                         and Automation (ICRA)</em> (pp. 8749&ndash;8756).
-                        <a href="https://arxiv.org/abs/2309.14545" target="_blank">[arXiv]</a>
+                        <a href="https://arxiv.org/abs/2309.14545" target="_blank" rel="noopener noreferrer">[arXiv]</a>
                     </li>
                     <li id="ref-3">
                         LaValle, S. M. (2006). <em>Planning Algorithms</em>. Cambridge University Press.
@@ -1002,27 +1005,27 @@ path = planner.plan(start, goal)   # 11-DoF whole-body path</code></pre>
                     <li id="ref-4">
                         Lu, Y., Ma, Y., Hsu, D., &amp; Cai, P. (2024). Neural Randomized Planning for Whole-Body
                         Robot Motion. <em>arXiv:2405.11317</em>.
-                        <a href="https://arxiv.org/abs/2405.11317" target="_blank">[arXiv]</a>
+                        <a href="https://arxiv.org/abs/2405.11317" target="_blank" rel="noopener noreferrer">[arXiv]</a>
                     </li>
                     <li id="ref-5">
                         Xu, L., Wong, C., Zhong, Y., Lin, J., Hou, J., &amp; Gao, F. (2026).
                         Primitive-based Truncated Diffusion for Efficient Trajectory Generation of
                         Differential-Drive Mobile Manipulators. <em>arXiv:2604.04166</em>.
-                        <a href="https://arxiv.org/abs/2604.04166" target="_blank">[arXiv]</a>
+                        <a href="https://arxiv.org/abs/2604.04166" target="_blank" rel="noopener noreferrer">[arXiv]</a>
                     </li>
                     <li id="ref-6">
                         Sundaralingam, B., Hari, S. K. S., Fishman, A., Garrett, C., Van Wyk, K., Blukis, V.,
                         Millane, A., Oleynikova, H., Handa, A., Ramos, F., Ratliff, N., &amp; Fox, D. (2023).
                         CuRobo: Parallelized Collision-Free Minimum-Jerk Robot Motion Generation.
                         <em>NVIDIA Technical Report</em>.
-                        <a href="https://curobo.org/" target="_blank">[Website]</a>
+                        <a href="https://curobo.org/" target="_blank" rel="noopener noreferrer">[Website]</a>
                     </li>
                     <li id="ref-7">
                         Wu, C., Wang, R., Song, M., Gao, F., Mei, J., &amp; Zhou, B. (2024). Real-time
                         Whole-body Motion Planning for Mobile Manipulators Using Environment-adaptive Search
                         and Spatial-temporal Optimization. In <em>IEEE International Conference on Robotics
                         and Automation (ICRA)</em> (pp. 1369&ndash;1375).
-                        <a href="https://robotics-star.com/REMANI-Planner/" target="_blank">[Website]</a>
+                        <a href="https://robotics-star.com/REMANI-Planner/" target="_blank" rel="noopener noreferrer">[Website]</a>
                     </li>
                 </ol>
             </div>

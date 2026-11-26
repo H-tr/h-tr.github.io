@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Publications · Hu Tianrun</title>
     <meta name="description" content="Publications by Hu Tianrun on mobile grasping, open-world robot planning, visual grounding and robot manipulation, at RSS, NeurIPS, CoRL, ICRA and IROS." />
     <link rel="canonical" href="https://h-tr.github.io/publication/" />
@@ -17,12 +19,14 @@
     <meta property="og:image:alt" content="Portrait of Hu Tianrun" />
     <meta property="og:site_name" content="Hu Tianrun" />
     <link rel="icon" type="image/svg+xml" href="/media/images/icon.svg" />
+    <link rel="preload" as="image" href="/media/images/appl/appl_thumb.webp" type="image/webp" fetchpriority="high" />
     <link href="/css/theme.css" rel="stylesheet" />
     <link href="/css/site.css" rel="stylesheet" />
     <link href="/css/publication.css" rel="stylesheet" />
+    <link rel="expect" href="#site-nav" blocking="render" />
     <script src="/js/theme.js"></script>
-    <script src="/js/site.js"></script>
-    <script data-goatcounter="https://h-tr.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+    <script async blocking="render" src="/js/site.js"></script>
+    <script data-goatcounter="https://h-tr.goatcounter.com/count" async fetchpriority="low" src="https://gc.zgo.at/count.js"></script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -237,9 +241,9 @@
       <h1>Publication</h1>
     </header>
 
-    <nav>
+    <nav id="site-nav" aria-label="Primary">
       <a href="/">Home</a>
-      <a href="/publication/" class="active">Publication<span class="nav-indicator" aria-hidden="true"></span></a>
+      <a href="/publication/" class="active" aria-current="page">Publication<span class="nav-indicator" aria-hidden="true"></span></a>
       <a href="/project/">Project</a>
       <a href="/blog/">Blog</a>
       <a href="/teaching/">Service</a>
@@ -250,10 +254,11 @@
       </button>
     </nav>
 
+    <main>
     <section class="publications">
       <div class="publication-item">
         <div class="publication-media">
-          <video autoplay loop muted playsinline preload="metadata" poster="/media/images/appl/appl_thumb.jpg">
+          <video autoplay loop muted playsinline preload="metadata" width="800" height="450" poster="/media/images/appl/appl_thumb.webp">
             <source src="/media/videos/appl/appl_demo.mp4" type="video/mp4" />
           </video>
         </div>
@@ -267,16 +272,16 @@
           </div>
           <div class="publication-tldr"><span class="tldr-label">TL;DR</span> A policy's structural prior is its interface to the agent. It helps the policy generalize and tells the agent where the skill works.</div>
           <div class="publication-links">
-            <a href="https://arxiv.org/abs/2609.35690" target="_blank"><svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="/media/icons.svg#file-pdf"></use></svg>arXiv</a>
-            <a href="https://agentics-robotics.github.io/APPL/" target="_blank"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/media/icons.svg#globe"></use></svg>Website</a>
-            <a href="https://github.com/Agentics-robotics/Agent-Priors-guided-Policy-Learning" target="_blank"><svg class="icon" viewBox="0 0 496 512" aria-hidden="true"><use href="/media/icons.svg#github"></use></svg>Code</a>
+            <a href="https://arxiv.org/abs/2609.35690" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="/media/icons.svg#file-pdf"></use></svg>arXiv</a>
+            <a href="https://agentics-robotics.github.io/APPL/" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/media/icons.svg#globe"></use></svg>Website</a>
+            <a href="https://github.com/Agentics-robotics/Agent-Priors-guided-Policy-Learning" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 496 512" aria-hidden="true"><use href="/media/icons.svg#github"></use></svg>Code</a>
           </div>
         </div>
       </div>
 
       <div class="publication-item">
         <div class="publication-media">
-          <video loop muted playsinline preload="none" data-lazy poster="/media/images/receding-horizon-pushing/receding-horizon-pushing_poster.jpg">
+          <video loop muted playsinline preload="none" loading="lazy" data-lazy width="800" height="450" poster="/media/images/receding-horizon-pushing/receding-horizon-pushing_poster.webp">
             <source src="/media/videos/receding-horizon-pushing/receding-horizon-pushing.mp4" type="video/mp4" />
           </video>
         </div>
@@ -290,16 +295,16 @@
           </div>
           <div class="publication-tldr"><span class="tldr-label">TL;DR</span> A high-level planner splits a long push into short subgoals, and a learned object-centric policy pushes the object to each one.</div>
           <div class="publication-links">
-            <a href="https://arxiv.org/abs/2609.23439" target="_blank"><svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="/media/icons.svg#file-pdf"></use></svg>arXiv</a>
-            <a href="https://yzy14606.github.io/Receding-Horizon-Pushing-Website/" target="_blank"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/media/icons.svg#globe"></use></svg>Website</a>
-            <a href="https://github.com/YZY14606/Receding-Horizon-Pushing" target="_blank"><svg class="icon" viewBox="0 0 496 512" aria-hidden="true"><use href="/media/icons.svg#github"></use></svg>Code</a>
+            <a href="https://arxiv.org/abs/2609.23439" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="/media/icons.svg#file-pdf"></use></svg>arXiv</a>
+            <a href="https://yzy14606.github.io/Receding-Horizon-Pushing-Website/" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/media/icons.svg#globe"></use></svg>Website</a>
+            <a href="https://github.com/YZY14606/Receding-Horizon-Pushing" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 496 512" aria-hidden="true"><use href="/media/icons.svg#github"></use></svg>Code</a>
           </div>
         </div>
       </div>
 
       <div class="publication-item">
         <div class="publication-media">
-          <video loop muted playsinline preload="none" data-lazy poster="/media/images/visibility-mobile-grasping/visibility-mobile-grasping_poster.jpg">
+          <video loop muted playsinline preload="none" loading="lazy" data-lazy width="800" height="450" poster="/media/images/visibility-mobile-grasping/visibility-mobile-grasping_poster.webp">
             <source src="/media/videos/visibility-mobile-grasping/visibility-mobile-grasping.mp4" type="video/mp4" />
           </video>
         </div>
@@ -313,17 +318,17 @@
           </div>
           <div class="publication-tldr"><span class="tldr-label">TL;DR</span> In a dynamically changing environment, a moving robot must see both the obstacles in its way and the object it wants to grasp. We balance the two.</div>
           <div class="publication-links">
-            <a href="https://arxiv.org/abs/2605.02487" target="_blank"><svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="/media/icons.svg#file-pdf"></use></svg>arXiv</a>
-            <a href="https://visibility-aware-mobile-grasping.github.io/" target="_blank"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/media/icons.svg#globe"></use></svg>Website</a>
-            <a href="https://robomesh.ssilabs.org/webapp/" target="_blank"><svg class="icon" viewBox="0 0 640 512" aria-hidden="true"><use href="/media/icons.svg#robot"></use></svg>Demo</a>
-            <a href="https://github.com/AdaCompNUS/Visibility-Awared-Mobile-Grasping" target="_blank"><svg class="icon" viewBox="0 0 496 512" aria-hidden="true"><use href="/media/icons.svg#github"></use></svg>Code</a>
+            <a href="https://arxiv.org/abs/2605.02487" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="/media/icons.svg#file-pdf"></use></svg>arXiv</a>
+            <a href="https://visibility-aware-mobile-grasping.github.io/" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/media/icons.svg#globe"></use></svg>Website</a>
+            <a href="https://robomesh.ssilabs.org/webapp/" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 640 512" aria-hidden="true"><use href="/media/icons.svg#robot"></use></svg>Demo</a>
+            <a href="https://github.com/AdaCompNUS/Visibility-Awared-Mobile-Grasping" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 496 512" aria-hidden="true"><use href="/media/icons.svg#github"></use></svg>Code</a>
           </div>
         </div>
       </div>
 
       <div class="publication-item">
         <div class="publication-media">
-          <video loop muted playsinline preload="none" data-lazy poster="/media/images/uncertainty-calibration/uncertainty-calibration_poster.jpg">
+          <video loop muted playsinline preload="none" loading="lazy" data-lazy width="800" height="438" poster="/media/images/uncertainty-calibration/uncertainty-calibration_poster.webp">
             <source src="/media/videos/uncertainty-calibration/uncertainty-calibration.mp4" type="video/mp4" />
           </video>
         </div>
@@ -342,7 +347,7 @@
 
       <div class="publication-item">
         <div class="publication-media">
-          <video loop muted playsinline preload="none" data-lazy poster="/media/images/hypothesis-driven/hypothesis-driven_poster.jpg">
+          <video loop muted playsinline preload="none" loading="lazy" data-lazy width="800" height="450" poster="/media/images/hypothesis-driven/hypothesis-driven_poster.webp">
             <source src="/media/videos/hypothesis-driven/hypothesis-driven.mp4" type="video/mp4" />
           </video>
         </div>
@@ -356,17 +361,17 @@
           </div>
           <div class="publication-tldr"><span class="tldr-label">TL;DR</span> In the open world, foundation models propose hypotheses, the robot verifies them while doing the task, and it expands its world model with what it learns.</div>
           <div class="publication-links">
-            <a href="https://arxiv.org/pdf/2607.06501" target="_blank"><svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="/media/icons.svg#file-pdf"></use></svg>arXiv</a>
-            <a href="https://www.youtube.com/watch?v=jDD30IPaNZA" target="_blank"><svg class="icon" viewBox="0 0 576 512" aria-hidden="true"><use href="/media/icons.svg#video"></use></svg>Video</a>
-            <a href="https://open-world-planning.github.io/" target="_blank"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/media/icons.svg#globe"></use></svg>Website</a>
-            <a href="https://github.com/threefruits/HUME" target="_blank"><svg class="icon" viewBox="0 0 496 512" aria-hidden="true"><use href="/media/icons.svg#github"></use></svg>Code</a>
+            <a href="https://arxiv.org/pdf/2607.06501" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="/media/icons.svg#file-pdf"></use></svg>arXiv</a>
+            <a href="https://www.youtube.com/watch?v=jDD30IPaNZA" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 576 512" aria-hidden="true"><use href="/media/icons.svg#video"></use></svg>Video</a>
+            <a href="https://open-world-planning.github.io/" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/media/icons.svg#globe"></use></svg>Website</a>
+            <a href="https://github.com/threefruits/HUME" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 496 512" aria-hidden="true"><use href="/media/icons.svg#github"></use></svg>Code</a>
           </div>
         </div>
       </div>
 
       <div class="publication-item">
         <div class="publication-media">
-          <video loop muted playsinline preload="none" data-lazy poster="/media/images/coa/coa_poster.jpg">
+          <video loop muted playsinline preload="none" loading="lazy" data-lazy width="800" height="450" poster="/media/images/coa/coa_poster.webp">
             <source src="/media/videos/coa/coa.mp4" type="video/mp4" />
           </video>
         </div>
@@ -383,16 +388,16 @@
           </div>
           <div class="publication-tldr"><span class="tldr-label">TL;DR</span> The policy predicts the goal action first, then builds the trajectory backward from it.</div>
           <div class="publication-links">
-            <a href="https://arxiv.org/abs/2506.09990" target="_blank"><svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="/media/icons.svg#file-pdf"></use></svg>arXiv</a>
-            <a href="https://chain-of-action.github.io/" target="_blank"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/media/icons.svg#globe"></use></svg>Website</a>
-            <a href="https://github.com/zwbx/Chain-of-Action/tree/main" target="_blank"><svg class="icon" viewBox="0 0 496 512" aria-hidden="true"><use href="/media/icons.svg#github"></use></svg>Code</a>
+            <a href="https://arxiv.org/abs/2506.09990" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="/media/icons.svg#file-pdf"></use></svg>arXiv</a>
+            <a href="https://chain-of-action.github.io/" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/media/icons.svg#globe"></use></svg>Website</a>
+            <a href="https://github.com/zwbx/Chain-of-Action/tree/main" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 496 512" aria-hidden="true"><use href="/media/icons.svg#github"></use></svg>Code</a>
           </div>
         </div>
       </div>
 
       <div class="publication-item">
         <div class="publication-media">
-          <video loop muted playsinline preload="none" data-lazy poster="/media/images/functo/functo_poster.jpg">
+          <video loop muted playsinline preload="none" loading="lazy" data-lazy width="800" height="450" poster="/media/images/functo/functo_poster.webp">
             <source src="/media/videos/functo/functo.mp4" type="video/mp4" />
           </video>
         </div>
@@ -406,11 +411,11 @@
           </div>
           <div class="publication-tldr"><span class="tldr-label">TL;DR</span> Functional correspondence lets the robot learn tool use from one human video and apply it to new tools that look different but do the same job.</div>
           <div class="publication-links">
-            <a href="https://arxiv.org/abs/2502.11744" target="_blank"><svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="/media/icons.svg#file-pdf"></use></svg>arXiv</a>
-            <a href="https://www.youtube.com/watch?v=E_NXAZKRvWk" target="_blank"><svg class="icon" viewBox="0 0 576 512" aria-hidden="true"><use href="/media/icons.svg#video"></use></svg>Video</a>
-            <a href="https://sites.google.com/view/functo" target="_blank"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/media/icons.svg#globe"></use></svg>Website</a>
-            <a href="https://drive.google.com/file/d/1nftQWVU0S1zbom18IhHWdybOpgn_kWoZ/view" target="_blank"><svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="/media/icons.svg#file-alt"></use></svg>Appendix</a>
-            <a href="https://github.com/mkt1412/FUNCTO_public" target="_blank"><svg class="icon" viewBox="0 0 496 512" aria-hidden="true"><use href="/media/icons.svg#github"></use></svg>Code</a>
+            <a href="https://arxiv.org/abs/2502.11744" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="/media/icons.svg#file-pdf"></use></svg>arXiv</a>
+            <a href="https://www.youtube.com/watch?v=E_NXAZKRvWk" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 576 512" aria-hidden="true"><use href="/media/icons.svg#video"></use></svg>Video</a>
+            <a href="https://sites.google.com/view/functo" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/media/icons.svg#globe"></use></svg>Website</a>
+            <a href="https://drive.google.com/file/d/1nftQWVU0S1zbom18IhHWdybOpgn_kWoZ/view" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="/media/icons.svg#file-alt"></use></svg>Appendix</a>
+            <a href="https://github.com/mkt1412/FUNCTO_public" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 496 512" aria-hidden="true"><use href="/media/icons.svg#github"></use></svg>Code</a>
           </div>
         </div>
       </div>
@@ -431,9 +436,9 @@
           </div>
           <div class="publication-tldr"><span class="tldr-label">TL;DR</span> Control a household robot over a video call with voice, text, and pointing.</div>
           <div class="publication-links">
-            <a href="https://arxiv.org/abs/2409.20548" target="_blank"><svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="/media/icons.svg#file-pdf"></use></svg>arXiv</a>
-            <a href="https://www.youtube.com/watch?v=kz6P3ui-s3I" target="_blank"><svg class="icon" viewBox="0 0 576 512" aria-hidden="true"><use href="/media/icons.svg#video"></use></svg>Video</a>
-            <a href="https://robibutler.github.io/" target="_blank"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/media/icons.svg#globe"></use></svg>Website</a>
+            <a href="https://arxiv.org/abs/2409.20548" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="/media/icons.svg#file-pdf"></use></svg>arXiv</a>
+            <a href="https://www.youtube.com/watch?v=kz6P3ui-s3I" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 576 512" aria-hidden="true"><use href="/media/icons.svg#video"></use></svg>Video</a>
+            <a href="https://robibutler.github.io/" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/media/icons.svg#globe"></use></svg>Website</a>
           </div>
         </div>
       </div>
@@ -455,12 +460,13 @@
           </div>
           <div class="publication-tldr"><span class="tldr-label">TL;DR</span> One model for any object and robot, predicting where to touch and what force or motion to apply.</div>
           <div class="publication-links">
-            <a href="https://arxiv.org/abs/2405.06964" target="_blank"><svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="/media/icons.svg#file-pdf"></use></svg>arXiv</a>
-            <a href="https://manifoundationmodel.github.io/" target="_blank"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/media/icons.svg#globe"></use></svg>Website</a>
-            <a href="https://github.com/NUS-LinS-Lab/ManiFM" target="_blank"><svg class="icon" viewBox="0 0 496 512" aria-hidden="true"><use href="/media/icons.svg#github"></use></svg>Code</a>
+            <a href="https://arxiv.org/abs/2405.06964" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="/media/icons.svg#file-pdf"></use></svg>arXiv</a>
+            <a href="https://manifoundationmodel.github.io/" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/media/icons.svg#globe"></use></svg>Website</a>
+            <a href="https://github.com/NUS-LinS-Lab/ManiFM" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 496 512" aria-hidden="true"><use href="/media/icons.svg#github"></use></svg>Code</a>
           </div>
         </div>
       </div>
     </section>
+    </main>
   </body>
 </html>

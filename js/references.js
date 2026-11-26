@@ -176,17 +176,13 @@
             tooltip.textContent = refTexts[refIndex];
             cite.appendChild(tooltip);
 
-            // Adjust tooltip position if near edge
-            cite.addEventListener('mouseenter', function () {
+            // Adjust tooltip position if near edge on hover or keyboard focus
+            const positionTooltip = function () {
                 const rect = cite.getBoundingClientRect();
-                const tooltipRect = tooltip.getBoundingClientRect();
-
-                if (rect.left < 150) {
-                    tooltip.classList.add('tooltip-left');
-                } else {
-                    tooltip.classList.remove('tooltip-left');
-                }
-            });
+                tooltip.classList.toggle('tooltip-left', rect.left < 150);
+            };
+            cite.addEventListener('mouseenter', positionTooltip);
+            cite.addEventListener('focus', positionTooltip);
         }
 
         // Add click tracking for backlinks
@@ -220,10 +216,10 @@
     }
 
     function addSmoothScroll() {
-        // Ensure smooth scrolling is enabled
-        document.documentElement.style.scrollBehavior = 'smooth';
+        const scrollBehavior = () => (
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+        );
 
-        // Add offset for fixed headers if any
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 const href = this.getAttribute('href');
@@ -232,18 +228,8 @@
                 const target = document.querySelector(href);
                 if (target) {
                     e.preventDefault();
-
-                    // Calculate offset (adjust if you have a fixed header)
-                    const offset = 20;
-                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
-
-                    window.scrollTo({
-                        top: targetPosition,
-                        behavior: 'smooth'
-                    });
-
-                    // Update URL hash
-                    history.pushState(null, null, href);
+                    target.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+                    history.pushState(null, '', href);
                 }
             });
         });
@@ -254,13 +240,9 @@
         if (window.location.hash) {
             const target = document.querySelector(window.location.hash);
             if (target) {
+                const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
                 setTimeout(() => {
-                    const offset = 20;
-                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
-                    window.scrollTo({
-                        top: targetPosition,
-                        behavior: 'smooth'
-                    });
+                    target.scrollIntoView({ behavior, block: 'start' });
                 }, 100);
             }
         }

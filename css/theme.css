@@ -43,11 +43,15 @@
   --code-property: #2c3e50;
   --code-class: #2b6cb0;
   --code-builtin: #7a3fbf;
+  color-scheme: light dark;
+}
+
+:root:is([data-theme="light"], :has(> head > meta[name="color-scheme"][content="light"])) {
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) {
     --bg: #121211;
     --panel: #1c1b19;
     --text-color: #e6e3db;
@@ -96,7 +100,7 @@
   }
 }
 
-:root[data-theme="dark"] {
+:root:is([data-theme="dark"], :has(> head > meta[name="color-scheme"][content="dark"])) {
   --bg: #121211;
   --panel: #1c1b19;
   --text-color: #e6e3db;

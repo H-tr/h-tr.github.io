@@ -16,7 +16,12 @@ body {
   align-items: start;
 }
 
+.header > picture {
+  display: block;
+}
+
 .profile-image {
+  display: block;
   width: 180px;
   height: 240px; /* 3:4 aspect ratio */
   object-fit: cover;
@@ -98,7 +103,7 @@ a {
   text-decoration-thickness: 1px;
   text-decoration-color: var(--link-underline);
   text-underline-offset: 3px;
-  transition: text-decoration-color 0.2s ease;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
 
 a:hover {
@@ -314,5 +319,11 @@ a:focus-visible {
 
   .site-footer {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-chevron {
+    transition: none;
   }
 }

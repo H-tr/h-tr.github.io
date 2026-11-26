@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Service and Teaching · Hu Tianrun</title>
     <meta name="description" content="Service by Hu Tianrun, including OMPL open source contributions, the CS6244 robotics course project platform at NUS, and reviewing for ICLR, CoRL, and RA-L." />
     <link rel="canonical" href="https://h-tr.github.io/teaching/" />
@@ -20,21 +22,22 @@
     <link href="/css/theme.css" rel="stylesheet" />
     <link href="/css/site.css" rel="stylesheet" />
     <link href="/css/teaching.css" rel="stylesheet" />
+    <link rel="expect" href="#site-nav" blocking="render" />
     <script src="/js/theme.js"></script>
-    <script src="/js/site.js"></script>
-    <script data-goatcounter="https://h-tr.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+    <script async blocking="render" src="/js/site.js"></script>
+    <script data-goatcounter="https://h-tr.goatcounter.com/count" async fetchpriority="low" src="https://gc.zgo.at/count.js"></script>
   </head>
   <body>
     <header class="header">
       <h1>Service</h1>
     </header>
 
-    <nav>
+    <nav id="site-nav" aria-label="Primary">
       <a href="/">Home</a>
       <a href="/publication/">Publication</a>
       <a href="/project/">Project</a>
       <a href="/blog/">Blog</a>
-      <a href="/teaching/" class="active">Service<span class="nav-indicator" aria-hidden="true"></span></a>
+      <a href="/teaching/" class="active" aria-current="page">Service<span class="nav-indicator" aria-hidden="true"></span></a>
       <a href="/resume/">Resume</a>
       <button class="theme-toggle" type="button" aria-label="Switch to dark theme" hidden>
         <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
@@ -42,6 +45,7 @@
       </button>
     </nav>
 
+    <main>
     <section class="service-list">
       <!-- Open Source -->
       <div class="service-section">
@@ -175,5 +179,6 @@
         </div>
       </div>
     </section>
+    </main>
   </body>
 </html>

@@ -99,6 +99,7 @@
   text-decoration-thickness: 1px;
   text-decoration-color: var(--link-underline);
   text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s ease;
 }
 
 .project-tldr a:hover,
