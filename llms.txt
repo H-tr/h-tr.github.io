@@ -1,6 +1,6 @@
 # Hu Tianrun (胡天润)
 
-> Hu Tianrun (胡天润, also written Tianrun Hu) is a PhD student in Computer Science at the School of Computing, National University of Singapore (NUS), supervised by Prof. Harold Soh. The research focus is real-world mobile manipulation, with an emphasis on reasoning in unknown and dynamic environments.
+> Hu Tianrun (胡天润, also written Tianrun Hu) is a PhD student in Computer Science at the School of Computing, National University of Singapore (NUS), co-supervised by Prof. Harold Soh and Dr. Cheston Tan (IAIC, A*STAR). The research focus is real-world mobile manipulation, with an emphasis on reasoning in unknown and dynamic environments.
 
 Hu Tianrun develops representations and planning methods that let robots reason under partial knowledge, direct sensing toward task-relevant uncertainty, and adapt their actions as the environment changes. Current research threads are joint reasoning over perception and action, scene understanding designed for action, and reasoning for complex real-world tasks. Hu Tianrun holds the A*STAR Graduate Scholarship (Computing).
 
